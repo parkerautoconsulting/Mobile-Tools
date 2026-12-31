@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parker Auto Consulting — Toolkit Hub</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elevated: #111822;
+      --card: #131c28;
+      --card-hover: #172231;
+      --border: #223043;
+      --border-strong: #2f435d;
+      --text: #eef3f8;
+      --text-muted: #93a4b8;
+      --text-dim: #66798f;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.12);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(34, 211, 238, 0.10), transparent 60%),
+        radial-gradient(750px 380px at 88% 0%, rgba(16, 185, 129, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f253d 0%, #153e59 100%);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      max-width: 680px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 10px;
+      max-width: 640px;
+    }
+
+    /* Controls row */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 6px 0 22px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      appearance: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--cyan);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 280px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px 8px 34px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .search-wrap { max-width: 100%; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent, var(--cyan));
+      opacity: 0.85;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card[data-accent="cyan"] { --accent: var(--cyan); --accent-bg: var(--cyan-soft); }
+    .card[data-accent="emerald"] { --accent: var(--emerald); --accent-bg: var(--emerald-soft); }
+    .card[data-accent="amber"] { --accent: var(--amber); --accent-bg: var(--amber-soft); }
+    .card[data-accent="indigo"] { --accent: var(--indigo); --accent-bg: var(--indigo-soft); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-launch {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #071018;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-launch:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .empty-state.show { display: block; }
+
+    /* Workflow strip */
+    .workflow {
+      margin-top: 26px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .workflow-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-title {
+      font-size: 0.83rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .step-sub {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    /* Deploy guide */
+    details.deploy-box {
+      margin-top: 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+
+    details.deploy-box summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 650;
+      color: var(--text-muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.deploy-box summary::-webkit-details-marker { display: none; }
+
+    details.deploy-box summary:hover { color: var(--text); }
+
+    .deploy-steps {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .deploy-steps code {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cyan);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .chevron {
+      transition: transform 0.16s ease;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    footer a:hover { color: var(--cyan); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #172334;
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Parker Auto Consulting</div>
+          <div class="brand-sub">Field &amp; Client Toolkit · Independent Automotive Advising</div>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>4 Tools Ready</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Every repair audit, comps check, and client report in one hub.</h1>
+      <p>Fast, single-file consulting tools built for mobile use in the shop or driveway and clean PDF delivery to clients. Ready for GitHub Pages hosting with zero backend setup.</p>
+    </section>
+
+    <div class="controls-row">
+      <div class="filter-pills" role="tablist" aria-label="Filter tools">
+        <button class="pill-btn active" type="button" data-filter="all">All Tools (4)</button>
+        <button class="pill-btn" type="button" data-filter="reports">Client Reports</button>
+        <button class="pill-btn" type="button" data-filter="audits">Shop Audits</button>
+        <button class="pill-btn" type="button" data-filter="research">Vehicle &amp; Comps</button>
+      </div>
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="toolSearch" class="search-input" type="search" placeholder="Filter by keyword…" aria-label="Filter tools by keyword" />
+      </div>
+    </div>
+
+    <main class="grid" id="toolGrid">
+      <!-- 1. Repair Order Review Generator -->
+      <article class="card" data-category="reports audits" data-accent="cyan" data-keywords="repair order review pdf report generator 49.99 client fairness scale checklist script">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="badge">Tier 1 · $49.99</span>
+        </div>
+        <div>
+          <h2 class="card-title">Repair Order Review Generator</h2>
+          <p class="card-desc">Build and export crisp, print-ready PDF client reports with a color-coded fairness scale, line-by-line audit math, and copy-paste advisor scripts.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">Live PDF Preview</span>
+          <span class="chip">Fairness Scale</span>
+          <span class="chip">Offline Ready</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn-launch" href="./repair-order-review.html">
+            <span>Open Tool</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <button class="btn-copy" type="button" data-file="repair-order-review.html" title="Copy filename" aria-label="Copy repair-order-review.html filename">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. Shop Quote Negotiator -->
+      <article class="card" data-category="audits" data-accent="emerald" data-keywords="shop quote negotiator labor rate zip multiplier parts markup book time field mode">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <span class="badge">Field Mode</span>
+        </div>
+        <div>
+          <h2 class="card-title">Shop Quote Negotiator</h2>
+          <p class="card-desc">Audit labor rates by ZIP code region, benchmark 25 common repairs, spot high parts markups, and copy a negotiation action plan on the go.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">ZIP Labor Benchmark</span>
+          <span class="chip">25-Repair Lookup</span>
+          <span class="chip">Action Plan Copy</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn-launch" href="./shop-quote-negotiator.html">
+            <span>Open Tool</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <button class="btn-copy" type="button" data-file="shop-quote-negotiator.html" title="Copy filename" aria-label="Copy shop-quote-negotiator.html filename">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. AutoComps -->
+      <article class="card" data-category="research" data-accent="amber" data-keywords="auto comps mobile private party pricing median target offer marketplace craigslist autotrader kbb edmunds">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/>
+              <path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
+          </div>
+          <span class="badge">Private-Party</span>
+        </div>
+        <div>
+          <h2 class="card-title">AutoComps Mobile Tool</h2>
+          <p class="card-desc">Launch 1-click comps searches across major marketplaces, log up to 6 listings, and calculate median value plus a 10–15% below-median target offer.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">1-Click Search Links</span>
+          <span class="chip">Median &amp; Target Offer</span>
+          <span class="chip">Comps Summary</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn-launch" href="./auto-comps.html">
+            <span>Open Tool</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <button class="btn-copy" type="button" data-file="auto-comps.html" title="Copy filename" aria-label="Copy auto-comps.html filename">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- 4. Vehicle Issues & Recalls Finder -->
+      <article class="card" data-category="research" data-accent="indigo" data-keywords="issues recalls nhtsa api complaints tsb mechanical failures pre-purchase field lookup">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <span class="badge">Live NHTSA API</span>
+        </div>
+        <div>
+          <h2 class="card-title">Issues &amp; Recalls Finder</h2>
+          <p class="card-desc">Pull live NHTSA recalls and complaint trends, surface top mechanical failures across 12 categories, and log client TSB notes in seconds.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">Recalls &amp; Complaints</span>
+          <span class="chip">Top 5 Failures</span>
+          <span class="chip">TSB Notes Logger</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn-launch" href="./issues-recalls.html">
+            <span>Open Tool</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <button class="btn-copy" type="button" data-file="issues-recalls.html" title="Copy filename" aria-label="Copy issues-recalls.html filename">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <div class="empty-state" id="emptyState">
+      No tools match that filter. Try clearing the search box or switching to <strong>All Tools</strong>.
+    </div>
+
+    <section class="workflow" aria-label="Recommended workflow">
+      <div class="workflow-label">Recommended Client Workflow</div>
+      <div class="workflow-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Check Vehicle</div>
+            <div class="step-sub">Run NHTSA recalls &amp; TSBs</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Pull Comps</div>
+            <div class="step-sub">Set target market value</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Audit Quote</div>
+            <div class="step-sub">Verify labor &amp; parts markup</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Send Report</div>
+            <div class="step-sub">Export clean PDF summary</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="deploy-box">
+      <summary>
+        <span>GitHub Pages Setup (3 Quick Steps)</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </summary>
+      <div class="deploy-steps">
+        <div>1. Create a new GitHub repository and upload all files from the zip root (<code>index.html</code>, the 4 tool <code>.html</code> files, and <code>README.md</code>).</div>
+        <div>2. Open <strong>Settings → Pages</strong>, set <strong>Source</strong> to <code>Deploy from a branch</code>, pick <code>main</code> and folder <code>/ (root)</code>, then click <strong>Save</strong>.</div>
+        <div>3. GitHub publishes your live hub at <code>https://&lt;username&gt;.github.io/&lt;repo-name&gt;/</code> with every tool link working automatically on phone and desktop.</div>
+      </div>
+    </details>
+
+    <footer>
+      <span>&copy; Parker Auto Consulting · Independent Repair &amp; Pre-Purchase Advisory</span>
+      <a href="mailto:parkerautoconsulting@gmail.com">parkerautoconsulting@gmail.com</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const pills = Array.from(document.querySelectorAll('.pill-btn'));
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const searchInput = document.getElementById('toolSearch');
+      const emptyState = document.getElementById('emptyState');
+      const toastEl = document.getElementById('toast');
+      let activeFilter = 'all';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cats = (card.getAttribute('data-category') || '').split(/\s+/);
+          const text = (
+            card.textContent + ' ' + (card.getAttribute('data-keywords') || '')
+          ).toLowerCase();
+
+          const matchesCat = activeFilter === 'all' || cats.includes(activeFilter);
+          const matchesQuery = !q || text.includes(q);
+          const show = matchesCat && matchesQuery;
+
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('show', visibleCount === 0);
+        }
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise((resolve, reject) => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            ok ? resolve() : reject(new Error('copy failed'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      document.querySelectorAll('.btn-copy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const file = btn.getAttribute('data-file') || '';
+          const baseUrl = window.location.href.replace(/[^/]*$/, '');
+          const isHttp = /^https?:\/\//i.test(baseUrl);
+          const toCopy = isHttp ? baseUrl + file : './' + file;
+          copyText(toCopy)
+            .then(() => showToast('Copied ' + (isHttp ? 'link' : 'path') + ': ' + file))
+            .catch(() => showToast('Filename: ' + file));
+        });
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
